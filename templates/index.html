@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Medicare{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Healthcare Dashboard</h1>
+    <p>Welcome to the Medicare Healthcare Management System</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">&#x1F465;</div>
+        <div class="stat-number">{{ patient_count }}</div>
+        <div class="stat-label">Patients</div>
+        <a href="{{ url_for('patients') }}" class="btn btn-sm">View All</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">&#x1F9D1;&#x200D;&#x2695;&#xFE0F;</div>
+        <div class="stat-number">{{ doctor_count }}</div>
+        <div class="stat-label">Doctors</div>
+        <a href="{{ url_for('doctors') }}" class="btn btn-sm">View All</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">&#x1F4C5;</div>
+        <div class="stat-number">{{ appointment_count }}</div>
+        <div class="stat-label">Appointments</div>
+        <a href="{{ url_for('appointments') }}" class="btn btn-sm">View All</a>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-header">
+        <h2>Upcoming Appointments</h2>
+        <a href="{{ url_for('new_appointment') }}" class="btn btn-primary">+ Schedule</a>
+    </div>
+    {% if upcoming %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date &amp; Time</th>
+                <th>Reason</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appt in upcoming %}
+            <tr>
+                <td>{{ appt.patient.full_name }}</td>
+                <td>{{ appt.doctor.full_name }}</td>
+                <td>{{ appt.appointment_date.strftime('%b %d, %Y %I:%M %p') }}</td>
+                <td>{{ appt.reason or '—' }}</td>
+                <td><span class="badge badge-{{ appt.status.lower() }}">{{ appt.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No upcoming appointments scheduled.</p>
+    {% endif %}
+</div>
+
+<div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-grid">
+        <a href="{{ url_for('new_patient') }}" class="action-card">
+            <span class="action-icon">&#x2795;</span>
+            <span>Register Patient</span>
+        </a>
+        <a href="{{ url_for('new_doctor') }}" class="action-card">
+            <span class="action-icon">&#x2795;</span>
+            <span>Add Doctor</span>
+        </a>
+        <a href="{{ url_for('new_appointment') }}" class="action-card">
+            <span class="action-icon">&#x2795;</span>
+            <span>Book Appointment</span>
+        </a>
+        <a href="{{ url_for('new_prescription') }}" class="action-card">
+            <span class="action-icon">&#x2795;</span>
+            <span>New Prescription</span>
+        </a>
+    </div>
+</div>
+{% endblock %}

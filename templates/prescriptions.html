@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Prescriptions - Medicare{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Prescriptions</h1>
+    <a href="{{ url_for('new_prescription') }}" class="btn btn-primary">+ New Prescription</a>
+</div>
+
+{% if prescriptions %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Medication</th>
+            <th>Dosage</th>
+            <th>Refills</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rx in prescriptions %}
+        <tr>
+            <td><a href="{{ url_for('patient_detail', patient_id=rx.patient.id) }}">{{ rx.patient.full_name }}</a></td>
+            <td>{{ rx.doctor.full_name }}</td>
+            <td>{{ rx.medication_name }}</td>
+            <td>{{ rx.dosage }}</td>
+            <td>{{ rx.refills_remaining }}</td>
+            <td>{{ rx.prescribed_date.strftime('%b %d, %Y') }}</td>
+            <td class="actions">
+                <form method="POST" action="{{ url_for('delete_prescription', prescription_id=rx.id) }}" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this prescription?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No prescriptions on record. <a href="{{ url_for('new_prescription') }}">Create the first prescription.</a></p>
+{% endif %}
+{% endblock %}

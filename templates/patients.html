@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Patients - Medicare{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Patients</h1>
+    <a href="{{ url_for('new_patient') }}" class="btn btn-primary">+ Register Patient</a>
+</div>
+
+{% if patients %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Date of Birth</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Insurance ID</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td><a href="{{ url_for('patient_detail', patient_id=patient.id) }}">{{ patient.full_name }}</a></td>
+            <td>{{ patient.date_of_birth.strftime('%b %d, %Y') }}</td>
+            <td>{{ patient.email }}</td>
+            <td>{{ patient.phone }}</td>
+            <td>{{ patient.insurance_id or '—' }}</td>
+            <td class="actions">
+                <a href="{{ url_for('edit_patient', patient_id=patient.id) }}" class="btn btn-sm">Edit</a>
+                <form method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this patient?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No patients registered yet. <a href="{{ url_for('new_patient') }}">Register the first patient.</a></p>
+{% endif %}
+{% endblock %}

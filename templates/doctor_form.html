@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{% if doctor %}Edit Doctor{% else %}Add Doctor{% endif %} - Medicare{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>{% if doctor %}Edit Doctor{% else %}Add New Doctor{% endif %}</h1>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first_name">First Name</label>
+                <input type="text" id="first_name" name="first_name" required
+                    value="{{ doctor.first_name if doctor else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="last_name">Last Name</label>
+                <input type="text" id="last_name" name="last_name" required
+                    value="{{ doctor.last_name if doctor else '' }}">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="specialty">Specialty</label>
+            <input type="text" id="specialty" name="specialty" required
+                value="{{ doctor.specialty if doctor else '' }}"
+                placeholder="e.g. Cardiology, General Practice">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required
+                    value="{{ doctor.email if doctor else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" required
+                    value="{{ doctor.phone if doctor else '' }}">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="license_number">License Number</label>
+            <input type="text" id="license_number" name="license_number" required
+                value="{{ doctor.license_number if doctor else '' }}">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if doctor %}Save Changes{% else %}Add Doctor{% endif %}
+            </button>
+            <a href="{{ url_for('doctors') }}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
