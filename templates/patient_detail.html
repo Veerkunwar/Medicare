@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.full_name }} - Medicare{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>{{ patient.full_name }}</h1>
+    <div>
+        <a href="{{ url_for('edit_patient', patient_id=patient.id) }}" class="btn">Edit</a>
+        <form method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" style="display:inline">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this patient?')">Delete</button>
+        </form>
+    </div>
+</div>
+
+<div class="detail-grid">
+    <div class="detail-card">
+        <h2>Personal Information</h2>
+        <dl class="detail-list">
+            <dt>Date of Birth</dt><dd>{{ patient.date_of_birth.strftime('%B %d, %Y') }}</dd>
+            <dt>Email</dt><dd>{{ patient.email }}</dd>
+            <dt>Phone</dt><dd>{{ patient.phone }}</dd>
+            <dt>Address</dt><dd>{{ patient.address or '—' }}</dd>
+            <dt>Insurance ID</dt><dd>{{ patient.insurance_id or '—' }}</dd>
+            <dt>Registered</dt><dd>{{ patient.created_at.strftime('%B %d, %Y') }}</dd>
+        </dl>
+    </div>
+
+    <div class="detail-card">
+        <div class="section-header">
+            <h2>Appointments</h2>
+            <a href="{{ url_for('new_appointment') }}" class="btn btn-sm">+ Schedule</a>
+        </div>
+        {% if patient.appointments %}
+        <table class="table">
+            <thead><tr><th>Date</th><th>Doctor</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for appt in patient.appointments %}
+                <tr>
+                    <td>{{ appt.appointment_date.strftime('%b %d, %Y') }}</td>
+                    <td>{{ appt.doctor.full_name }}</td>
+                    <td><span class="badge badge-{{ appt.status.lower() }}">{{ appt.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No appointments on record.</p>
+        {% endif %}
+    </div>
+
+    <div class="detail-card">
+        <div class="section-header">
+            <h2>Prescriptions</h2>
+            <a href="{{ url_for('new_prescription') }}" class="btn btn-sm">+ New</a>
+        </div>
+        {% if patient.prescriptions %}
+        <table class="table">
+            <thead><tr><th>Medication</th><th>Dosage</th><th>Refills</th></tr></thead>
+            <tbody>
+                {% for rx in patient.prescriptions %}
+                <tr>
+                    <td>{{ rx.medication_name }}</td>
+                    <td>{{ rx.dosage }}</td>
+                    <td>{{ rx.refills_remaining }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No prescriptions on record.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
